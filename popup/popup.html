@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>anti blur</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Browser protection</p>
+          <h1>anti blur</h1>
+          <p class="subcopy">Keeps the active page feeling visible by suppressing blur and visibility signals, with a cache for sites that should auto-activate.</p>
+        </div>
+        <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh status">↻</button>
+      </section>
+
+      <section class="card status-card">
+        <div class="status-row">
+          <div>
+            <p class="label">Protection</p>
+            <div class="status-value" id="statusValue">Loading…</div>
+          </div>
+          <label class="switch" aria-label="Toggle protection">
+            <input id="enabledToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <p class="muted" id="statusHint">Waiting for the background worker…</p>
+      </section>
+
+      <section class="card info-card">
+        <div class="info-head">
+          <p class="label">Current tab</p>
+          <button class="text-button" id="focusButton" type="button">Focus tab</button>
+        </div>
+        <div class="tab-title" id="tabTitle">Loading…</div>
+        <div class="tab-url" id="tabUrl">—</div>
+        <div class="tab-badges">
+          <span class="status-chip" id="siteMatchValue">Checking cache…</span>
+        </div>
+      </section>
+
+      <section class="card cache-card">
+        <div class="info-head">
+          <p class="label">Website cache</p>
+          <span class="log-count" id="siteCount">0 sites</span>
+        </div>
+        <div class="cache-form">
+          <input id="siteInput" class="cache-input" type="text" placeholder="example.com" autocomplete="off" spellcheck="false" />
+          <button id="addSiteButton" class="cache-button primary" type="button">Add site</button>
+          <button id="addCurrentSiteButton" class="cache-button" type="button">Add current site</button>
+        </div>
+        <p class="muted" id="siteHint">Cached websites auto-activate whenever they load, even if global protection is off.</p>
+        <div class="cache-list" id="siteList" aria-live="polite"></div>
+      </section>
+
+      <section class="card actions-card">
+        <div class="info-head">
+          <p class="label">Actions</p>
+          <button class="text-button danger" id="clearLogsButton" type="button">Clear logs</button>
+        </div>
+        <p class="muted">The popup tracks state changes and page events so you can see what the extension is doing.</p>
+      </section>
+
+      <section class="card logs-card">
+        <div class="info-head">
+          <p class="label">Event log</p>
+          <span class="log-count" id="logCount">0 entries</span>
+        </div>
+        <div class="log-list" id="logList" role="log" aria-live="polite"></div>
+      </section>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

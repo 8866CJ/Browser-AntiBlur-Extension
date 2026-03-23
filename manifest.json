@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "anti blur",
+  "version": "1.0.0",
+  "description": "Keeps pages looking visible by suppressing blur and visibility changes, with a popup to toggle, cache sites for auto-activation, inspect status, and review logs.",
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "anti blur",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon.svg",
+      "48": "assets/icon.svg",
+      "128": "assets/icon.svg"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "assets/icon.svg",
+    "48": "assets/icon.svg",
+    "128": "assets/icon.svg"
+  }
+}
